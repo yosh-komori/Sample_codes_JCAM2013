@@ -1,0 +1,52 @@
+CC = icl
+COPT = /Qopenmp
+
+BASE1= main_samp
+OBJS1= $(BASE1).obj
+SRC1= $(BASE1).c
+EXE1= sim_intel.exe
+
+##################################################
+Sub1= SROCK
+Sub2= GetSRKVal
+Sub3= RanGene_no_gsl
+Sub4= mt19937ar
+Sub5= GetSROCKD1Val
+####################
+SubSRC1= $(Sub1).c
+SubOBJ1= $(Sub1).obj
+SubSRC2= $(Sub2).c
+SubOBJ2= $(Sub2).obj
+SubSRC3= $(Sub3).c
+SubOBJ3= $(Sub3).obj
+SubSRC4= $(Sub4).c
+SubOBJ4= $(Sub4).obj
+SubSRC5= $(Sub5).c
+SubOBJ5= $(Sub5).obj
+##################################################
+SubOBJs= $(SubOBJ1) $(SubOBJ2) $(SubOBJ3) $(SubOBJ4) $(SubOBJ5)
+##################################################
+
+all: $(EXE1)
+
+$(EXE1) : $(OBJS1) $(SubOBJs)
+	${CC} $(OBJS1) $(SubOBJs) -o $@
+
+$(OBJS1) : $(SRC1) $(SubOBJ1)
+	${CC} -c $(SRC1)
+
+##################################################
+$(SubOBJ1) : $(SubSRC1)
+	 $(CC) -c $(SubSRC1) $(COPT)
+
+$(SubOBJ2) : $(SubSRC2)
+	 $(CC) -c $(SubSRC2)
+
+$(SubOBJ3) : $(SubSRC3)
+	 $(CC) -c $(SubSRC3)
+
+$(SubOBJ4) : $(SubSRC4)
+	 $(CC) -c $(SubSRC4)
+
+$(SubOBJ5) : $(SubSRC5)
+	 $(CC) -c $(SubSRC5)
